@@ -19,6 +19,14 @@ function App() {
 
   const createUser = (e) => {
     e.preventDefault()
+    if (!newUserName) {
+      alert('Please enter a user name')
+      return
+    }
+    if (newUserName.length < 3 || newUserName.length > 20) {
+      alert('User name must be between 3 and 20 characters')
+      return
+    }
     fetch(`${API_URL}/users`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -26,6 +34,10 @@ function App() {
     })
       .then(res => res.json())
       .then(data => {
+        if (data.error) {
+          alert(data.error)
+          return
+        }
         setNewUserName('')
         setActiveTab('Users')
       })
