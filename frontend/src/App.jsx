@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
+const API_URL = 'https://web-andns-backend.vercel.app'
+
 function App() {
   const [activeTab, setActiveTab] = useState('Home')
   const [users, setUsers] = useState([])
@@ -8,7 +10,7 @@ function App() {
 
   useEffect(() => {
     if (activeTab === 'Users') {
-      fetch('http://localhost:8000/users')
+      fetch(`${API_URL}/users`)
         .then(res => res.json())
         .then(data => setUsers(data))
         .catch(error => console.error(error))
@@ -17,7 +19,7 @@ function App() {
 
   const createUser = (e) => {
     e.preventDefault()
-    fetch('http://localhost:8000/users', {
+    fetch(`${API_URL}/users`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: newUserName })
