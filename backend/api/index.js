@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import { PrismaClient } from "@prisma/client";
 
-const port = process.env.PORT || 8000;
+const port = process.env.PORT || 3000;
 const app = express();
 const prisma = new PrismaClient();
 
@@ -18,6 +18,7 @@ app.get("/users", async (req, res) => {
         const users = await prisma.user.findMany();
         res.json(users);
     } catch (error) {
+        console.error("Error fetching users:", error);
         res.status(500).json({ error: "Failed to fetch users" });
     }
 });
@@ -34,6 +35,5 @@ app.post("/users", async (req, res) => {
     }
 });
 
-app.listen(port, () => {
-    console.log(`Example app listening at http://localhost:${port}`);
-});
+// app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
+export default app;
