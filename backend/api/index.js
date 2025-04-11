@@ -265,21 +265,20 @@ app.post("/users/:id/avatar", checkAuth, async (req, res) => {
 
             // upload successful, delete old image if exists
             if (olddelhash.delhash) {
-                fetch(`https://api.imgur.com/3/image/${olddelhash.delhash}`, {
-                    method: "DELETE",
-                    headers: {
-                        Authorization: `Client-ID ${process.env.IMGUR_CLIENT_ID}`,
+                (async () => {
+                    try {
+                        const response = await fetch(`https://api.imgur.com/3/image/${olddelhash.delhash}`, {
+                            method: "DELETE",
+                            headers: {
+                                Authorization: `Client-ID ${process.env.IMGUR_CLIENT_ID}`,
+                            }
+                        });
+                        const data = await response.json();
+                        console.log("Old image deleted:", data);
+                    } catch (error) {
+                        console.error("Error deleting old image:", error);
                     }
-                })
-                .then((response) => {
-                    return response.json();
-                })
-                .then((data) => {
-                    console.log("Old image deleted:", data);
-                })
-                .catch((error) => {
-                    console.error("Error deleting old image:", error);
-                });
+                })();
             }
 
             // save to the database
