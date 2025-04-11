@@ -1,116 +1,105 @@
-import { useState, useEffect } from 'react'
+import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
 import './App.css'
+import Home from './pages/Home'
+import About from './pages/About'
+import Users from './pages/Users'
+import CreateUser from './pages/CreateUser'
+import Login from './pages/Login'
+import Profile from './pages/Profile'
+import { AuthProvider, useAuth } from './contexts/AuthContext'
+import defaultIcon from './assets/icon.svg'
 
-const API_URL = 'https://web-andns-backend.vercel.app'
+function Navigation() {
+  const { user, logout } = useAuth();
 
-function App() {
-  const [activeTab, setActiveTab] = useState('Home')
-  const [users, setUsers] = useState([])
-  const [newUserName, setNewUserName] = useState('')
-
-  useEffect(() => {
-    if (activeTab === 'Users') {
-      fetch(`${API_URL}/users`)
-        .then(res => res.json())
-        .then(data => setUsers(data))
-        .catch(error => console.error(error))
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch (error) {
+      console.error('登出失敗:', error);
     }
-  }, [activeTab])
-
-  const createUser = (e) => {
-    e.preventDefault()
-    if (!newUserName) {
-      alert('Please enter a user name')
-      return
-    }
-    if (newUserName.length < 3 || newUserName.length > 20) {
-      alert('User name must be between 3 and 20 characters')
-      return
-    }
-    fetch(`${API_URL}/users`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: newUserName })
-    })
-      .then(res => res.json())
-      .then(data => {
-        if (data.error) {
-          alert(data.error)
-          return
-        }
-        setNewUserName('')
-        setActiveTab('Users')
-      })
-      .catch(error => console.error(error))
-  }
+  };
 
   return (
-    <div>
-      <nav style={{ marginBottom: '16px' }}>
-        <button
-          className={activeTab === 'Home' ? 'active' : ''}
-          onClick={() => setActiveTab('Home')}
+    <nav>
+      <NavLink
+        to="/"
+        className={({ isActive }) => isActive ? 'active' : ''}
+      >
+        Home
+      </NavLink>
+      <NavLink
+        to="/about"
+        className={({ isActive }) => isActive ? 'active' : ''}
+      >
+        About
+      </NavLink>
+      {user ? (
+        <>
+          <NavLink
+            to="/users"
+            className={({ isActive }) => isActive ? 'active' : ''}
+          >
+            Users
+          </NavLink>
+          <button onClick={handleLogout} className="nav-button">
+            登出
+          </button>
+        </>
+      ) : (
+        <>
+          <NavLink
+            to="/create-user"
+            className={({ isActive }) => isActive ? 'active' : ''}
+          >
+            Create User
+          </NavLink>
+          <NavLink
+            to="/login"
+            className={({ isActive }) => isActive ? 'active' : ''}
+          >
+            Login
+          </NavLink>
+        </>
+      )}
+      {user && (
+        <NavLink
+          to="/profile"
+          className={({ isActive }) => `nav-profile ${isActive ? 'active' : ''}`}
+          style={{ marginLeft: 'auto' }}
         >
-          Home
-        </button>
-        <button
-          className={activeTab === 'About' ? 'active' : ''}
-          onClick={() => setActiveTab('About')}
-        >
-          About
-        </button>
-        <button
-          className={activeTab === 'Users' ? 'active' : ''}
-          onClick={() => setActiveTab('Users')}
-        >
-          Users
-        </button>
-        <button
-          className={activeTab === 'CreateUser' ? 'active' : ''}
-          onClick={() => setActiveTab('CreateUser')}
-        >
-          Create User
-        </button>
-      </nav>
+          <img
+            src={user.icon || defaultIcon}
+            alt="icon"
+            className="nav-avatar"
+          />
+          <span>{user.display_name || user.name}</span>
+        </NavLink>
+      )}
+    </nav>
+  );
+}
 
-      {activeTab === 'Home' && (
-        <section>
-          <h2>Home</h2>
-          <p>Welcome to the Home page!</p>
-        </section>
-      )}
-      {activeTab === 'About' && (
-        <section>
-          <h2>About</h2>
-          <p>made by R13922075</p>
-        </section>
-      )}
-      {activeTab === 'Users' && (
-        <section>
-          <h2>Users</h2>
-          <ul>
-            {users.map(user => (
-              <li key={user.id}>{user.name}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {activeTab === 'CreateUser' && (
-        <section>
-          <h2>Create User</h2>
-          <form onSubmit={createUser}>
-            <label htmlFor="username">User Name:</label>
-            <input
-              id="username"
-              className="input-field"
-              value={newUserName}
-              onChange={(e) => setNewUserName(e.target.value)}
-            />
-            <button type="submit">新增</button>
-          </form>
-        </section>
-      )}
-    </div>
+function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <div>
+          <Navigation />
+
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/users" element={<Users />} />
+            <Route path="/create-user" element={<CreateUser />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/profile" element={<Profile />} />
+          </Routes>
+        </main>
+        </div>
+      </AuthProvider>
+    </BrowserRouter>
   )
 }
 
