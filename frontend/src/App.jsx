@@ -6,6 +6,7 @@ import Users from './pages/Users'
 import CreateUser from './pages/CreateUser'
 import Login from './pages/Login'
 import Profile from './pages/Profile'
+import Messages from './pages/Messages'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
 import defaultIcon from './assets/icon.svg'
 
@@ -34,14 +35,14 @@ function Navigation() {
       >
         About
       </NavLink>
+      <NavLink
+        to="/messages"
+        className={({ isActive }) => isActive ? 'active' : ''}
+      >
+        Messages
+      </NavLink>
       {user ? (
         <>
-          <NavLink
-            to="/users"
-            className={({ isActive }) => isActive ? 'active' : ''}
-          >
-            Users
-          </NavLink>
           <button onClick={handleLogout} className="nav-button">
             登出
           </button>
@@ -91,10 +92,10 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
-            <Route path="/users" element={<Users />} />
             <Route path="/create-user" element={<CreateUser />} />
             <Route path="/login" element={<Login />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/messages" element={<Messages />} />
           </Routes>
         </main>
         </div>

@@ -3,6 +3,7 @@ import cors from "cors";
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 import { isValidUsername, isValidPassword } from "./user.js";
+import messageRouter from "./message.js";
 import session from "express-session";
 import cookieParser from "cookie-parser";
 
@@ -26,6 +27,8 @@ app.use(session({
         maxAge: 24 * 60 * 60 * 1000 // 24 hours
     }
 }));
+
+app.use(messageRouter);
 
 const checkAuth = (req, res, next) => {
     if (!req.session.userId) {

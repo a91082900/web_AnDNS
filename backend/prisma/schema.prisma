@@ -19,4 +19,13 @@ model User {
   icon String?
   delhash String?
   password String
+  messages Message[]
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  content   String
+  createdAt DateTime @default(now())
+  author    User?    @relation(fields: [authorId], references: [id])
+  authorId  Int?
 }
