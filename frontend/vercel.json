@@ -3,6 +3,10 @@
         {
             "source": "/api/:path*",
             "destination": "https://web-andns-backend.vercel.app/:path*"
+        },
+        {
+            "source": "/(.*)",
+            "destination": "/"
         }
     ]
 }
