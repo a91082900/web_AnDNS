@@ -185,7 +185,7 @@ main {
 
 /* Registration form styles */
 .registration-form {
-  width: 400px;
+  max-width: 400px;
   margin: 0 auto;
   padding: 2rem;
   background-color: #f8f9fa;
