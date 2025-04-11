@@ -3,9 +3,12 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.25rem 0.5rem;
   border-radius: 4px;
   transition: background-color 0.2s;
+  margin-left: auto;
+  padding: 0.25rem 1rem;
+  height: 36px;
+  box-sizing: border-box;
 }
 
 .nav-profile:hover {
@@ -13,8 +16,8 @@
 }
 
 .nav-avatar {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #fff;
@@ -97,26 +100,59 @@
 
 nav {
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   background-color: #646cff;
   align-items: center;
-  padding: 0.5rem 2rem;
+  padding: 0.5rem 1rem;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
+}
+
+.nav-scroll {
+  display: flex;
   gap: 1rem;
+  padding: 0 1rem;
+  flex-grow: 1;
+  margin-right: 1rem;
 }
 
 nav a {
-  padding: 0.5rem 1rem;
+  padding: 0.25rem 1rem;
   border: none;
   background-color: transparent;
   color: white;
   cursor: pointer;
   font-size: 1rem;
   text-decoration: none;
+  white-space: nowrap;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.nav-button {
+  padding: 0.25rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  background-color: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  white-space: nowrap;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.nav-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: white;
 }
 
 nav a:hover {

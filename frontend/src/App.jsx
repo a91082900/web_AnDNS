@@ -9,6 +9,8 @@ import Profile from './pages/Profile'
 import Messages from './pages/Messages'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
 import defaultIcon from './assets/icon.svg'
+import 'overlayscrollbars/overlayscrollbars.css';
+import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 
 function Navigation() {
   const { user, logout } = useAuth();
@@ -23,52 +25,55 @@ function Navigation() {
 
   return (
     <nav>
-      <NavLink
-        to="/"
-        className={({ isActive }) => isActive ? 'active' : ''}
-      >
-        Home
-      </NavLink>
-      <NavLink
-        to="/about"
-        className={({ isActive }) => isActive ? 'active' : ''}
-      >
-        About
-      </NavLink>
-      <NavLink
-        to="/messages"
-        className={({ isActive }) => isActive ? 'active' : ''}
-      >
-        Messages
-      </NavLink>
-      {user ? (
-        <>
-          <button onClick={handleLogout} className="nav-button">
-            登出
-          </button>
-        </>
-      ) : (
-        <>
-          <NavLink
-            to="/create-user"
-            className={({ isActive }) => isActive ? 'active' : ''}
-          >
-            Create User
-          </NavLink>
-          <NavLink
-            to="/login"
-            className={({ isActive }) => isActive ? 'active' : ''}
-          >
-            Login
-          </NavLink>
-        </>
-      )}
+      <OverlayScrollbarsComponent
+        options={{ overflow: {x: 'scroll', y: 'hidden'} }}>
+        <div className="nav-scroll">
+        <NavLink
+          to="/"
+          className={({ isActive }) => isActive ? 'active' : ''}
+        >
+          Home
+        </NavLink>
+        <NavLink
+          to="/about"
+          className={({ isActive }) => isActive ? 'active' : ''}
+        >
+          About
+        </NavLink>
+        <NavLink
+          to="/messages"
+          className={({ isActive }) => isActive ? 'active' : ''}
+        >
+          Messages
+        </NavLink>
+        {user ? (
+          <>
+            <button onClick={handleLogout} className="nav-button">
+              登出
+            </button>
+          </>
+        ) : (
+          <>
+            <NavLink
+              to="/create-user"
+              className={({ isActive }) => isActive ? 'active' : ''}
+            >
+              Create User
+            </NavLink>
+            <NavLink
+              to="/login"
+              className={({ isActive }) => isActive ? 'active' : ''}
+            >
+              Login
+            </NavLink>
+          </>
+        )}
+      </div>
+      </OverlayScrollbarsComponent>
       {user && (
         <NavLink
           to="/profile"
-          className={({ isActive }) => `nav-profile ${isActive ? 'active' : ''}`}
-          style={{ marginLeft: 'auto' }}
-        >
+          className={({ isActive }) => `nav-profile ${isActive ? 'active' : ''}`}>
           <img
             src={user.icon || defaultIcon}
             alt="icon"

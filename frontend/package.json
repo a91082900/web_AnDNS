@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "overlayscrollbars": "^2.11.1",
+    "overlayscrollbars-react": "^0.5.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.5.0"
