@@ -88,15 +88,6 @@
   box-sizing: border-box;
 }
 
-/* Update Navigation Styles */
-nav {
-  display: flex;
-  align-items: center;
-  padding: 1rem;
-  background: #f8f9fa;
-  margin-bottom: 2rem;
-}
-
 #root {
   width: 100%;
   margin: 0 auto;
@@ -108,7 +99,8 @@ nav {
   display: flex;
   justify-content: flex-start;
   background-color: #646cff;
-  padding: 1rem 2rem;
+  align-items: center;
+  padding: 0.5rem 2rem;
   position: fixed;
   top: 0;
   left: 0;
