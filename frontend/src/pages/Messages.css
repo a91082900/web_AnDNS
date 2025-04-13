@@ -82,9 +82,6 @@
   border-radius: 8px;
   padding: 1rem;
   transition: box-shadow 0.2s;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
 }
 
 .message-card:hover {
@@ -154,7 +151,9 @@
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
   transition: all 0.2s;
-  align-self: flex-start;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
 }
 
 .message-delete:hover {
