@@ -13,7 +13,7 @@ const prisma = new PrismaClient();
 
 app.use(express.json({limit: "2mb"}));
 app.use(cookieParser());
-app.use(cors());
+// app.use(cors());
 
 app.set("trust proxy", 1); // trust first proxy
 app.use(session({
