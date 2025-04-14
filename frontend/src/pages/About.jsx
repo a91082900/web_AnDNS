@@ -1,4 +1,4 @@
-import profileImage from '../assets/profile.png'
+import profileImage from '/static/profile.png'
 
 function About() {
   const containerStyle = {
@@ -15,7 +15,6 @@ function About() {
     height: '150px',
     borderRadius: '50%',
     marginTop: '2rem',
-    borderRadius: '50%',
     boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)',
   }
 
