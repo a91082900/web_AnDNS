@@ -62,20 +62,20 @@ const checkAuth = (req, res, next) => {
     next();
 };
 
-app.get("/users", async (req, res) => {
-    try {
-        const users = await prisma.user.findMany({
-            select: {
-                id: true,
-                name: true
-            }
-        });
-        res.json(users);
-    } catch (error) {
-        console.error("Error fetching users:", error);
-        res.status(500).json({ error: "Failed to fetch users" });
-    }
-});
+// app.get("/users", async (req, res) => {
+//     try {
+//         const users = await prisma.user.findMany({
+//             select: {
+//                 id: true,
+//                 name: true
+//             }
+//         });
+//         res.json(users);
+//     } catch (error) {
+//         console.error("Error fetching users:", error);
+//         res.status(500).json({ error: "Failed to fetch users" });
+//     }
+// });
 
 // 更新用戶個人資料
 app.patch("/users/:id", checkAuth, async (req, res) => {
