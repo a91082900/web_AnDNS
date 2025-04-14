@@ -101,6 +101,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/messages" element={<Messages />} />
+            <Route path="*" element={<h2>404 Not Found</h2>} />
           </Routes>
         </main>
         </div>
