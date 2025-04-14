@@ -37,6 +37,12 @@ function Profile() {
     try {
       const res = await fetch(`/api/users/${user.id}`, {})
       if (!res.ok) {
+        if (res.status === 401) {
+          updateUser(null)
+          setUserData(null)
+          navigate('/login')
+          return
+        }
         throw new Error('無法獲取用戶資料')
       }
       const data = await res.json()

@@ -2,15 +2,17 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useCsrf } from '../hooks/useCsrf';
 import defaultIcon from '../assets/icon.svg';
+import { useNavigate } from 'react-router-dom';
 import './Messages.css';
 
 const Messages = () => {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const { fetchCsrfToken } = useCsrf();
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchMessages();
@@ -52,6 +54,11 @@ const Messages = () => {
         setNewMessage('');
       } else {
         setError(data.error);
+        if (response.status === 401) {
+          updateUser(null);
+          navigate('/login');
+          return;
+        }
       }
     } catch (err) {
       setError('Failed to post message');
