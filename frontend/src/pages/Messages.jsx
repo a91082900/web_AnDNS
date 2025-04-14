@@ -18,9 +18,7 @@ const Messages = () => {
 
   const fetchMessages = async () => {
     try {
-      const response = await fetch('/api/messages', {
-        credentials: 'include'
-      });
+      const response = await fetch('/api/messages', {});
       const data = await response.json();
       if (response.ok) {
         setMessages(data);
@@ -45,7 +43,6 @@ const Messages = () => {
           'Content-Type': 'application/json',
           'x-csrf-token': await fetchCsrfToken()
         },
-        credentials: 'include',
         body: JSON.stringify({ content: newMessage }),
       });
 
@@ -68,7 +65,6 @@ const Messages = () => {
         headers: {
           'x-csrf-token': await fetchCsrfToken()
         },
-        credentials: 'include',
       });
 
       if (response.ok) {

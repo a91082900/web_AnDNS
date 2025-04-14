@@ -13,9 +13,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const checkAuth = () => {
-    fetch('/api/me', {
-      credentials: 'include'
-    })
+    fetch('/api/me', {})
       .then(res => {
         if (!res.ok) {
           throw new Error('Not authenticated');
@@ -40,7 +38,6 @@ export const AuthProvider = ({ children }) => {
         'Content-Type': 'application/json',
         'x-csrf-token': await fetchCsrfToken()
       },
-      credentials: 'include',
       body: JSON.stringify({ name, password })
     });
     
@@ -56,7 +53,6 @@ export const AuthProvider = ({ children }) => {
   const logout = async () => {
     const response = await fetch('/api/logout', {
       method: 'POST',
-      credentials: 'include',
       headers: {
         'x-csrf-token': await fetchCsrfToken()
       }

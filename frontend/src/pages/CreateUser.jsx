@@ -41,7 +41,6 @@ function CreateUser() {
           'Content-Type': 'application/json',
           'x-csrf-token': await fetchCsrfToken()
         },
-        credentials: 'include',
         body: JSON.stringify({ name: newUserName, password: password })
       })
       

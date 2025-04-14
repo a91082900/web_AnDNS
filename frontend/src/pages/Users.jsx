@@ -14,9 +14,7 @@ function Users() {
       return
     }
 
-    fetch('/api/users', {
-      credentials: 'include'
-    })
+    fetch('/api/users', {})
       .then(res => {
         if (!res.ok) {
           throw new Error('未授權的訪問')

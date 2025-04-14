@@ -1,9 +1,7 @@
 export const useCsrf = () => {
     const fetchCsrfToken = async () => {
         try {
-            const response = await fetch('/api/csrf-token', {
-                credentials: 'include',
-            });
+            const response = await fetch('/api/csrf-token', {});
             const data = await response.json();
             // console.log('CSRF Token:', data);
             return data.csrfToken;

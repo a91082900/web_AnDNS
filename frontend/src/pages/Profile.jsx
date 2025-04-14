@@ -35,9 +35,7 @@ function Profile() {
 
   const fetchUserData = async () => {
     try {
-      const res = await fetch(`/api/users/${user.id}`, {
-        credentials: 'include'
-      })
+      const res = await fetch(`/api/users/${user.id}`, {})
       if (!res.ok) {
         throw new Error('無法獲取用戶資料')
       }
@@ -58,7 +56,6 @@ function Profile() {
           'Content-Type': 'application/json',
           'x-csrf-token': await fetchCsrfToken()
         },
-        credentials: 'include',
         body: JSON.stringify({ display_name: displayName })
       })
       if (!res.ok) {
@@ -106,7 +103,6 @@ function Profile() {
           'Content-Type': 'application/json',
           'x-csrf-token': await fetchCsrfToken()
         },
-        credentials: 'include',
         body: JSON.stringify({ icon: base64 })
       })
 
