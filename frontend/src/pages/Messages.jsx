@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { useCsrf } from '../hooks/useCsrf';
 import defaultIcon from '../assets/icon.svg';
 import './Messages.css';
 
 const Messages = () => {
   const { user } = useAuth();
+  const { fetchCsrfToken } = useCsrf();
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
@@ -41,6 +43,7 @@ const Messages = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'x-csrf-token': await fetchCsrfToken()
         },
         credentials: 'include',
         body: JSON.stringify({ content: newMessage }),
@@ -62,6 +65,9 @@ const Messages = () => {
     try {
       const response = await fetch(`/api/messages/${messageId}`, {
         method: 'DELETE',
+        headers: {
+          'x-csrf-token': await fetchCsrfToken()
+        },
         credentials: 'include',
       });
 

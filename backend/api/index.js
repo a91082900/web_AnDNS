@@ -6,14 +6,28 @@ import { isValidUsername, isValidPassword } from "./user.js";
 import messageRouter from "./message.js";
 import session from "express-session";
 import cookieParser from "cookie-parser";
+import { doubleCsrf } from "csrf-csrf";
 
 const port = process.env.PORT || 3000;
 const app = express();
 const prisma = new PrismaClient();
 
-app.use(express.json({limit: "2mb"}));
-app.use(cookieParser());
-// app.use(cors());
+const { invalidCsrfTokenError, generateToken, validateRequest, doubleCsrfProtection } = doubleCsrf({
+    getSecret: (req) => req.session.id,
+    cookieName: "x-csrf-token",
+    cookieOptions: {
+        httpOnly: true,
+        sameSite: "strict",
+        secure: process.env.NODE_ENV === "production"
+    },
+});
+
+function csrfErrorHandler(err, req, res, next) {
+    if (err == invalidCsrfTokenError) {
+        return res.status(403).json({ error: "invalid csrf token" });
+    }
+    next(err);
+}
 
 app.set("trust proxy", 1); // trust first proxy
 app.use(session({
@@ -28,6 +42,16 @@ app.use(session({
         maxAge: 24 * 60 * 60 * 1000 // 24 hours
     }
 }));
+
+app.use(express.json({limit: "2mb"}));
+app.use(cookieParser());
+app.get("/csrf-token", (req, res) => {
+    const csrfToken = generateToken(req, res);
+    req.session.init = true;
+    res.json({ csrfToken });
+});
+app.use(doubleCsrfProtection);
+app.use(csrfErrorHandler);
 
 app.use(messageRouter);
 
@@ -211,6 +235,7 @@ app.post("/logout", checkAuth, (req, res) => {
             return res.status(500).json({ error: "登出失敗" });
         }
         res.clearCookie("sessionId", { path: "/" });
+        res.clearCookie("x-csrf-token", { path: "/" });
         res.json({ success: true });
     });
 });

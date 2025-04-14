@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { useCsrf } from '../hooks/useCsrf'
 import defaultIcon from '../assets/icon.svg'
 
 function Profile() {
   const { user, loading: authLoading, updateUser } = useAuth()
+  const { fetchCsrfToken } = useCsrf()
   const navigate = useNavigate()
   const [userData, setUserData] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -53,7 +55,8 @@ function Profile() {
       const res = await fetch(`/api/users/${user.id}`, {
         method: 'PATCH',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          'x-csrf-token': await fetchCsrfToken()
         },
         credentials: 'include',
         body: JSON.stringify({ display_name: displayName })
@@ -100,7 +103,8 @@ function Profile() {
       const res = await fetch(`/api/users/${user.id}/avatar`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          'x-csrf-token': await fetchCsrfToken()
         },
         credentials: 'include',
         body: JSON.stringify({ icon: base64 })

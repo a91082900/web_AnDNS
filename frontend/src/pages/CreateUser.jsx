@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { useCsrf } from '../hooks/useCsrf'
 
 function CreateUser() {
   const [newUserName, setNewUserName] = useState('')
   const [password, setPassword] = useState('')
   const navigate = useNavigate()
   const { user, login } = useAuth()
+  const { fetchCsrfToken } = useCsrf()
 
   useEffect(() => {
     if (user) {
@@ -35,7 +37,10 @@ function CreateUser() {
     try {
       const res = await fetch('/api/users', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-csrf-token': await fetchCsrfToken()
+        },
         credentials: 'include',
         body: JSON.stringify({ name: newUserName, password: password })
       })

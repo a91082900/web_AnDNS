@@ -1,10 +1,12 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { useCsrf } from '../hooks/useCsrf';
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const {fetchCsrfToken} = useCsrf();
 
   useEffect(() => {
     checkAuth();
@@ -34,7 +36,10 @@ export const AuthProvider = ({ children }) => {
   const login = async (name, password) => {
     const res = await fetch('/api/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-csrf-token': await fetchCsrfToken()
+      },
       credentials: 'include',
       body: JSON.stringify({ name, password })
     });
@@ -49,11 +54,18 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    await fetch('/api/logout', {
+    const response = await fetch('/api/logout', {
       method: 'POST',
-      credentials: 'include'
+      credentials: 'include',
+      headers: {
+        'x-csrf-token': await fetchCsrfToken()
+      }
     });
-    setUser(null);
+    const result = await response.json();
+    if (result.success) {
+      setUser(null);
+    }
+    return result;
   };
 
   return (
