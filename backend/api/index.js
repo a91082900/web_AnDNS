@@ -46,7 +46,7 @@ app.use(session({
 app.use(express.json({limit: "2mb"}));
 app.use(cookieParser());
 app.get("/csrf-token", (req, res) => {
-    const csrfToken = generateToken(req, res);
+    const csrfToken = generateToken(req, res, false, false);
     req.session.init = true;
     res.json({ csrfToken });
 });
