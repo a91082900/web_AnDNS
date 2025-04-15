@@ -1,9 +1,28 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import csp from 'vite-plugin-csp-guard'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    csp({
+      dev: {
+        run: true,
+      },
+      policy: {
+        "default-src": ["'self'"],
+        "object-src": ["'none'"],
+        "base-uri": ["'self'"],
+        "script-src": ["'self'"],
+        "style-src": ["'self'", "'unsafe-inline'"],
+        "img-src": ["'self'", "data:", "https://*"]
+      },
+      build:{
+        sri: true
+      }
+    }),
+  ],
   server: {
     host: '0.0.0.0',
     proxy: {
