@@ -15,7 +15,8 @@ export default defineConfig({
         "object-src": ["'none'"],
         "base-uri": ["'self'"],
         "script-src": ["'self'"],
-        "style-src": ["'self'", "'unsafe-inline'"],
+        "style-src": ["'self'"],
+        "style-src-elem": ["'self'", "'unsafe-inline'"],
         "img-src": ["'self'", "data:", "https://*"]
       },
       build:{
