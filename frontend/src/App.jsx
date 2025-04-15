@@ -11,6 +11,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext'
 import defaultIcon from './assets/icon.svg'
 import 'overlayscrollbars/overlayscrollbars.css';
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
+import { Analytics } from '@vercel/analytics/react';
 
 function Navigation() {
   const { user, logout } = useAuth();
@@ -104,6 +105,7 @@ function App() {
             <Route path="*" element={<h2>404 Not Found</h2>} />
           </Routes>
         </main>
+        <Analytics />
         </div>
       </AuthProvider>
     </BrowserRouter>
