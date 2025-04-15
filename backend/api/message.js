@@ -15,7 +15,12 @@ const checkAuth = (req, res, next) => {
 router.get("/messages", async (req, res) => {
     try {
         const messages = await prisma.message.findMany({
-            include: {
+            where: {isDeleted: false},
+            select: {
+                id: true,
+                content: true,
+                createdAt: true,
+                authorId: true,
                 author: {
                     select: {
                         id: true,
@@ -84,8 +89,12 @@ router.delete("/messages/:id", checkAuth, async (req, res) => {
             return res.status(403).json({ error: "You can only delete your own messages" });
         }
 
-        await prisma.message.delete({
-            where: { id: messageId }
+        // await prisma.message.delete({
+        //     where: { id: messageId }
+        // });
+        await prisma.message.update({
+            where: { id: messageId },
+            data: { isDeleted: true }
         });
 
         res.json({ success: true });
