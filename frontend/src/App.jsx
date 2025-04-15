@@ -12,6 +12,7 @@ import defaultIcon from './assets/icon.svg'
 import 'overlayscrollbars/overlayscrollbars.css';
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 function Navigation() {
   const { user, logout } = useAuth();
@@ -106,6 +107,7 @@ function App() {
           </Routes>
         </main>
         <Analytics />
+        <SpeedInsights />
         </div>
       </AuthProvider>
     </BrowserRouter>
