@@ -1,5 +1,5 @@
+import "./instrument.js"
 import express from "express";
-import cors from "cors";
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 import { isValidUsername, isValidPassword } from "./user.js";
@@ -7,6 +7,7 @@ import messageRouter from "./message.js";
 import session from "express-session";
 import cookieParser from "cookie-parser";
 import { doubleCsrf } from "csrf-csrf";
+import * as Sentry from "@sentry/node";
 
 const port = process.env.PORT || 3000;
 const app = express();
@@ -52,6 +53,28 @@ app.get("/csrf-token", (req, res) => {
 });
 app.use(doubleCsrfProtection);
 app.use(csrfErrorHandler);
+
+app.use((req, res, next) => {
+    let log = `Backend: ${req.method} ${req.path} ${res.statusCode}`;
+    let detail = "";
+    if (req.method === "POST" || req.method === "PATCH") {
+        detail += `${JSON.stringify(req.body)}`;
+        if (detail.length > 100) {
+            detail = detail.substring(0, 100) + " (ignored)";
+        }
+    }
+    else if (req.method === "GET") {
+        detail += `${JSON.stringify(req.query)}`;
+    }
+    // console.log(log);
+    Sentry.captureMessage(log, {
+        level: "info",
+        extra: {
+            detail: detail
+        }
+    });
+    next();
+});
 
 app.use(messageRouter);
 
@@ -302,7 +325,14 @@ app.post("/users/:id/avatar", checkAuth, async (req, res) => {
         .then((data) => {
             const link = data.data.link;
             const delhash = data.data.deletehash;
-            console.log("Image uploaded to Imgur:", link);
+            // console.log("Image uploaded to Imgur:", link);
+            Sentry.captureMessage("Image uploaded to Imgur", {
+                level: "info",
+                extra: {
+                    link: link,
+                    delhash: delhash
+                }
+            });
 
             // upload successful, delete old image if exists
             if (olddelhash.delhash) {
@@ -352,6 +382,8 @@ app.post("/users/:id/avatar", checkAuth, async (req, res) => {
         res.status(500).json({ error: "image upload error" });
     }
 });
+
+Sentry.setupExpressErrorHandler(app);
 
 // app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
 export default app;

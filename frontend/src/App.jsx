@@ -1,8 +1,7 @@
-import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom'
 import './App.css'
 import Home from './pages/Home'
 import About from './pages/About'
-import Users from './pages/Users'
 import CreateUser from './pages/CreateUser'
 import Login from './pages/Login'
 import Profile from './pages/Profile'
@@ -13,6 +12,8 @@ import 'overlayscrollbars/overlayscrollbars.css';
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import * as Sentry from "@sentry/react";
+import { useEffect } from 'react';
 
 function Navigation() {
   const { user, logout } = useAuth();
@@ -88,6 +89,18 @@ function Navigation() {
   );
 }
 
+function CheckLocation() {
+  const location = useLocation();
+  useEffect(() => {
+    Sentry.captureMessage(`Frontend: GET ${location.pathname}`, {
+      level: 'info',
+    });
+    // console.log(`Location changed to: ${location.pathname}`);
+  }, [location.pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -108,6 +121,7 @@ function App() {
         </main>
         <Analytics />
         <SpeedInsights />
+        <CheckLocation />
         </div>
       </AuthProvider>
     </BrowserRouter>
