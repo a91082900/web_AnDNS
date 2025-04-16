@@ -163,6 +163,18 @@ app.post("/login", async (req, res) => {
         req.session.userId = user.id;
         req.session.username = user.name;
 
+        prisma.user.update({
+            where: {
+                id: user.id
+            },
+            data: {
+                lastLogin: new Date()
+            }
+        })
+        .catch((error) => {
+            console.error("Error updating last login:", error);
+        });
+
         res.json({
             success: true,
             user: {
