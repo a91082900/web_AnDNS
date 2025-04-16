@@ -58,7 +58,7 @@ export const AuthProvider = ({ children }) => {
       }
     });
     const result = await response.json();
-    if (result.success) {
+    if (result.success || response.status === 401) { // 401 means already logged out
       setUser(null);
     }
     return result;
