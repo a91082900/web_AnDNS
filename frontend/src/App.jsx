@@ -81,7 +81,7 @@ function Navigation() {
             alt="icon"
             className="nav-avatar"
           />
-          <span>{user.display_name || user.name}</span>
+          <span>{user.displayName || user.name}</span>
         </NavLink>
       )}
     </nav>

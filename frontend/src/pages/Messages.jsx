@@ -135,7 +135,7 @@ const Messages = () => {
                   />
                   <div className="message-info-wrapper">
                     <p className="message-author">
-                      {message.author?.display_name || message.author?.name}
+                      {message.author?.displayName || message.author?.name}
                     </p>
                     <time className="message-time">
                       {new Date(message.createdAt).toLocaleString()}

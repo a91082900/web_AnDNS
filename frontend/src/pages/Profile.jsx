@@ -29,7 +29,7 @@ function Profile() {
 
   useEffect(() => {
     if (userData) {
-      setDisplayName(userData.display_name || userData.name)
+      setDisplayName(userData.displayName || userData.name)
     }
   }, [userData])
 
@@ -62,7 +62,7 @@ function Profile() {
           'Content-Type': 'application/json',
           'x-csrf-token': await fetchCsrfToken()
         },
-        body: JSON.stringify({ display_name: displayName })
+        body: JSON.stringify({ displayName: displayName })
       })
       if (!res.ok) {
         throw new Error('更新顯示名稱失敗')
@@ -71,7 +71,7 @@ function Profile() {
       setUserData(data)
       updateUser({
         ...user,
-        display_name: displayName
+        displayName: displayName
       })
       setSuccess('顯示名稱更新成功！')
       setTimeout(() => setSuccess(''), 3000)

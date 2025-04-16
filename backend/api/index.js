@@ -85,19 +85,19 @@ app.patch("/users/:id", checkAuth, async (req, res) => {
             return res.status(403).json({ error: "無權修改此用戶資訊" });
         }
 
-        const { display_name } = req.body;
+        const { displayName } = req.body;
         
         const updatedUser = await prisma.user.update({
             where: {
                 id: userId
             },
             data: {
-                display_name
+                displayName
             },
             select: {
                 id: true,
                 name: true,
-                display_name: true,
+                displayName: true,
                 icon: true
             }
         });
@@ -168,7 +168,7 @@ app.post("/login", async (req, res) => {
             user: {
                 id: user.id,
                 name: user.name,
-                display_name: user.display_name,
+                displayName: user.displayName,
                 icon: user.icon
             }
         });
@@ -187,7 +187,7 @@ app.get("/me", checkAuth, async (req, res) => {
             select: {
                 id: true,
                 name: true,
-                display_name: true,
+                displayName: true,
                 icon: true
             }
         });
@@ -213,7 +213,7 @@ app.get("/users/:id", checkAuth, async (req, res) => {
             select: {
                 id: true,
                 name: true,
-                display_name: true,
+                displayName: true,
                 icon: true,
             }
         });
@@ -322,7 +322,7 @@ app.post("/users/:id/avatar", checkAuth, async (req, res) => {
                 select: {
                     id: true,
                     name: true,
-                    display_name: true,
+                    displayName: true,
                     icon: true,
                 }
             })

@@ -25,7 +25,7 @@ router.get("/messages", async (req, res) => {
                     select: {
                         id: true,
                         name: true,
-                        display_name: true,
+                        displayName: true,
                         icon: true
                     }
                 }
@@ -59,7 +59,7 @@ router.post("/messages", checkAuth, async (req, res) => {
                     select: {
                         id: true,
                         name: true,
-                        display_name: true,
+                        displayName: true,
                         icon: true
                     }
                 }
