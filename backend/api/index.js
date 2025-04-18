@@ -54,7 +54,7 @@ app.get("/csrf-token", (req, res) => {
 app.use(doubleCsrfProtection);
 app.use(csrfErrorHandler);
 
-app.use((req, res, next) => {
+/*app.use((req, res, next) => {
     let log = `Backend: ${req.method} ${req.path} ${res.statusCode}`;
     let detail = "";
     if (req.method === "POST" || req.method === "PATCH") {
@@ -74,7 +74,7 @@ app.use((req, res, next) => {
         }
     });
     next();
-});
+});*/
 
 app.use(messageRouter);
 

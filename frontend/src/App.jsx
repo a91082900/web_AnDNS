@@ -1,4 +1,13 @@
-import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  NavLink,
+  useLocation,
+  useNavigationType,
+  createRoutesFromChildren,
+  matchRoutes,
+} from 'react-router-dom'
 import './App.css'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -14,6 +23,24 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import * as Sentry from "@sentry/react";
 import { useEffect } from 'react';
+
+Sentry.init({
+  dsn: import.meta.env.VITE_SENTRY_DSN,
+  integrations: [
+    // Sentry.browserTracingIntegration(),
+    Sentry.reactRouterV7BrowserTracingIntegration({
+      useEffect,
+      useLocation,
+      useNavigationType,
+      createRoutesFromChildren,
+      matchRoutes,
+    }),
+  ],
+  tracesSampleRate: 1.0,
+  tracePropagationTargets: ["localhost", /^\/api\//],
+});
+
+const SentryRoutes = Sentry.withSentryReactRouterV7Routing(Routes);
 
 function Navigation() {
   const { user, logout } = useAuth();
@@ -90,13 +117,14 @@ function Navigation() {
 }
 
 function CheckLocation() {
-  const location = useLocation();
-  useEffect(() => {
-    Sentry.captureMessage(`Frontend: GET ${location.pathname}`, {
-      level: 'info',
-    });
-    // console.log(`Location changed to: ${location.pathname}`);
-  }, [location.pathname]);
+  // const location = useLocation();
+  // useEffect(() => {
+  //   Sentry.captureMessage(`Frontend: GET ${location.pathname}`, {
+  //     level: 'info',
+  //   })
+  //   // console.log(`Location changed to: ${location.pathname}`);
+  //   // alert(`Location changed to: ${location.pathname}`);
+  // }, [location.pathname]);
 
   return null;
 }
@@ -109,7 +137,8 @@ function App() {
           <Navigation />
 
         <main>
-          <Routes>
+          <SentryRoutes>
+          {/* <Routes> */}
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/create-user" element={<CreateUser />} />
@@ -117,7 +146,8 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/messages" element={<Messages />} />
             <Route path="*" element={<h2>404 Not Found</h2>} />
-          </Routes>
+          {/* </Routes> */}
+          </SentryRoutes>
         </main>
         <Analytics />
         <SpeedInsights />
