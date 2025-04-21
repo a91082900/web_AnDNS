@@ -98,19 +98,6 @@ function Navigation() {
   );
 }
 
-function CheckLocation() {
-  // const location = useLocation();
-  // useEffect(() => {
-  //   Sentry.captureMessage(`Frontend: GET ${location.pathname}`, {
-  //     level: 'info',
-  //   })
-  //   // console.log(`Location changed to: ${location.pathname}`);
-  //   // alert(`Location changed to: ${location.pathname}`);
-  // }, [location.pathname]);
-
-  return null;
-}
-
 function App() {
   return (
     <BrowserRouter>
@@ -133,7 +120,6 @@ function App() {
         </main>
         <Analytics />
         <SpeedInsights />
-        <CheckLocation />
         </div>
       </AuthProvider>
     </BrowserRouter>
