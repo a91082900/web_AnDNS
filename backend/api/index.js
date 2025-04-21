@@ -46,6 +46,14 @@ app.use(session({
 
 app.use(express.json({limit: "2mb"}));
 app.use(cookieParser());
+
+app.use((req, res, next) => {
+    Sentry.setUser({
+        ip_address: req.ip
+    });
+    next();
+});
+
 app.get("/csrf-token", (req, res) => {
     const csrfToken = generateToken(req, res, false, false);
     req.session.init = true;
@@ -53,28 +61,6 @@ app.get("/csrf-token", (req, res) => {
 });
 app.use(doubleCsrfProtection);
 app.use(csrfErrorHandler);
-
-/*app.use((req, res, next) => {
-    let log = `Backend: ${req.method} ${req.path} ${res.statusCode}`;
-    let detail = "";
-    if (req.method === "POST" || req.method === "PATCH") {
-        detail += `${JSON.stringify(req.body)}`;
-        if (detail.length > 100) {
-            detail = detail.substring(0, 100) + " (ignored)";
-        }
-    }
-    else if (req.method === "GET") {
-        detail += `${JSON.stringify(req.query)}`;
-    }
-    // console.log(log);
-    Sentry.captureMessage(log, {
-        level: "info",
-        extra: {
-            detail: detail
-        }
-    });
-    next();
-});*/
 
 app.use(messageRouter);
 
