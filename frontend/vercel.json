@@ -5,6 +5,10 @@
             "destination": "https://web-andns-backend.vercel.app/:path*"
         },
         {
+            "source": "/tunnel",
+            "destination": "https://web-andns-tunnel.vercel.app/tunnel"
+        },
+        {
             "source": "/(.*)",
             "destination": "/"
         }

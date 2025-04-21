@@ -26,6 +26,7 @@ import { useEffect } from 'react';
 
 Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN,
+  tunnel: "/tunnel",
   integrations: [
     // Sentry.browserTracingIntegration(),
     Sentry.reactRouterV7BrowserTracingIntegration({
@@ -36,6 +37,7 @@ Sentry.init({
       matchRoutes,
     }),
   ],
+  sendDefaultPii: true,
   tracesSampleRate: 1.0,
   tracePropagationTargets: ["localhost", /^\/api\//],
 });

@@ -44,6 +44,13 @@ export default defineConfig({
             proxyReq.setHeader('cookie', req.headers.cookie || '');
           });
         }
+      },
+      '/tunnel': {
+        target: loadEnv('', process.cwd()).VITE_SENTRY_TUNNEL_URL,
+        // target: 'https://web-andns-tunnel.vercel.app',
+        changeOrigin: true,
+        secure: false,
+        // rewrite: (path) => path.replace(/^\/tunnel/, ''),
       }
     }
   }
